@@ -1,0 +1,20 @@
+name: Skill package check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          test -f skills/project-initialization-harness/SKILL.md
+          test -f install.sh
+          test -x scripts/audit-harness.sh
+          test -x scripts/detect-project.sh
+          test -x scripts/install-repo-harness.sh
+      - name: Validate feature schema JSON
+        run: python -m json.tool templates/features.schema.json > /dev/null

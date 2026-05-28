@@ -1,0 +1,54 @@
+layers:
+  - types
+  - config
+  - repo
+  - service
+  - runtime
+  - ui
+
+rules:
+  - from: ui
+    allow:
+      - runtime
+      - types
+      - shared
+
+  - from: runtime
+    allow:
+      - service
+      - types
+      - shared
+
+  - from: service
+    allow:
+      - repo
+      - providers
+      - types
+      - shared
+
+  - from: repo
+    allow:
+      - config
+      - types
+      - providers
+
+forbidden:
+  - from: ui
+    to: database
+
+  - from: ui
+    to: process.env
+
+  - from: service
+    to: process.env
+
+  - from: domains
+    to: external-sdk
+    except_via: providers
+
+principles:
+  - The UI layer must not directly access the database.
+  - Environment variables must be accessed through configuration providers.
+  - Third-party SDKs must be wrapped by provider modules.
+  - Cross-domain access must happen through service boundaries.
+  - Business logic must not live in UI components.

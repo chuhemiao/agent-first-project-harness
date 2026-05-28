@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent-first Harness Feature List",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "category",
+      "priority",
+      "description",
+      "user_story",
+      "acceptance_criteria",
+      "verification_steps",
+      "passes",
+      "evidence",
+      "last_verified_at",
+      "dependencies",
+      "risk_level"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^F[0-9]{3,}$"
+      },
+      "title": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "description": {
+        "type": "string"
+      },
+      "user_story": {
+        "type": "string"
+      },
+      "acceptance_criteria": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "verification_steps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "passes": {
+        "type": "boolean"
+      },
+      "evidence": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "last_verified_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "risk_level": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+mode: guarded
+
+allowed:
+  shell:
+    - pwd
+    - ls
+    - cat
+    - grep
+    - rg
+    - find
+    - git status
+    - git log
+    - git diff
+    - git add
+    - git commit
+    - npm install
+    - npm run lint
+    - npm run typecheck
+    - npm run test
+    - npm run build
+    - npm run dev
+    - pnpm install
+    - pnpm lint
+    - pnpm typecheck
+    - pnpm test
+    - pnpm build
+    - npx playwright test
+
+restricted_requires_approval:
+  shell:
+    - rm -rf
+    - git reset --hard
+    - git clean -fd
+    - git push --force
+    - npm publish
+    - pnpm publish
+    - docker system prune
+    - production database migration
+    - modifying .env.production
+    - deleting database records
+    - contract deployment
+    - contract upgrade
+    - changing payment logic
+    - changing authentication logic
+
+forbidden:
+  - reading production secrets
+  - committing private keys
+  - committing API keys
+  - committing seed phrases
+  - sending private user data to external services
+  - modifying billing configuration without approval
+  - deleting user data without approval
+  - bypassing authentication checks
+  - disabling tests to pass CI
+  - fabricating test results
+  - marking unverified work as complete

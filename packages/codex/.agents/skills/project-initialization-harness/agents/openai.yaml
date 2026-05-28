@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Initialization Harness"
+  short_description: "Initialize or retrofit repositories into Agent-first engineering projects."
+  brand_color: "#111827"
+  default_prompt: "Use the project-initialization-harness skill to audit this repository and add the missing Agent-first engineering harness non-destructively."
+policy:
+  allow_implicit_invocation: true
